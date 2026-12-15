@@ -25,12 +25,30 @@ public class UserDAO {
     public static void insert(User user) {
         EntityManager em = DBUtil.getEmFactory().createEntityManager();
         EntityTransaction trans = em.getTransaction();
+
         try {
+            System.out.println("=== START INSERT USER ===");
+
             trans.begin();
+            System.out.println("Transaction started");
+
             em.persist(user);
+            System.out.println("User persisted");
+
             trans.commit();
+            System.out.println("Transaction committed successfully");
+
         } catch (Exception ex) {
-            trans.rollback();
+
+            System.err.println("=== INSERT FAILED ===");
+            ex.printStackTrace();
+
+            if (trans.isActive()) {
+                trans.rollback();
+            }
+
+            throw new RuntimeException(ex);
+
         } finally {
             em.close();
         }
