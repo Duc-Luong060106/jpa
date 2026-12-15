@@ -27,20 +27,11 @@ public class UserDAO {
         EntityTransaction trans = em.getTransaction();
 
         try {
-            System.out.println("=== START INSERT USER ===");
-
             trans.begin();
-            System.out.println("Transaction started");
-
             em.persist(user);
-            System.out.println("User persisted");
-
             trans.commit();
-            System.out.println("Transaction committed successfully");
 
         } catch (Exception ex) {
-
-            System.err.println("=== INSERT FAILED ===");
             ex.printStackTrace();
 
             if (trans.isActive()) {
